@@ -133,7 +133,7 @@ public enum Money {
             let f = NumberFormatter()
             f.numberStyle = .currency
             f.currencyCode = currency
-            // A locale whose own currency this is prints the plain symbol ("$113.75", not "CA$113.75").
+            // A locale whose own currency this is prints the plain symbol ("$100.00", not "CA$100.00").
             let homes = ["en_US", "en_CA", "en_GB", "en_AU", "en_NZ", "en_IE", "de_CH", "ja_JP", "en_IN", "en_SG", "en_HK"]
             f.locale = homes.map { Locale(identifier: $0) }.first { $0.currency?.identifier == currency } ?? Locale(identifier: "en_US")
             formatters[currency] = f

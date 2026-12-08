@@ -14,7 +14,7 @@ private func metrics(_ days: [(Int, Int64, Int64)]) -> RangeMetrics {
 }
 
 private var settings: InvoiceSettings {
-    var s = InvoiceSettings.load(["from_name": "Nic", "client_name": "Teagan", "rate": "45.50", "next_number": "12"])
+    var s = InvoiceSettings.load(["from_name": "Sam", "client_name": "Example Client", "rate": "40.00", "next_number": "12"])
     s.fromAddress = "1 Main St\nTown"
     return s
 }
@@ -26,8 +26,8 @@ private var settings: InvoiceSettings {
     #expect(inv.number == "INV-0012")
     #expect(inv.days.map(\.date.day) == [1, 3])          // the zero-work day is left out
     #expect(inv.totalHundredths == 250)                   // 1.00 h + 1.50 h
-    #expect(inv.amountCents == 11375)                     // 2.5 × 45.50
-    #expect(inv.amount == "$113.75")
+    #expect(inv.amountCents == 10000)                     // 2.5 × 40.00
+    #expect(inv.amount == "$100.00")
     #expect(inv.title == "For development October 1–15, 2026")
     #expect(inv.fileName == "INV-0012.pdf")
 
@@ -90,20 +90,20 @@ private var settings: InvoiceSettings {
     func d(_ day: Int) -> LocalDate { LocalDate(year: 2026, month: 10, day: day) }
     let h = Int64(3_600_000)
     var inv = Invoice.build(period: p, metrics: metrics([(1, h, h), (2, 2 * h, 2 * h), (3, 3 * h, 3 * h), (10, h, h)]), settings: settings, issued: p.through)
-    #expect(inv.amountCents == 31850)                     // 7 h × 45.50
+    #expect(inv.amountCents == 28000)                     // 7 h × 40.00
     let paid = Amendment.paidDays(d(1), d(2))
     inv.amendments = [paid, .paidDays(d(2), d(3), note: "paid by deposit"), .credit(cents: 1000, note: "Deposit"), .charge(cents: 500, note: "Rush")]
     let lines = inv.lines
     #expect(lines.map(\.title) == ["For development October 1–15, 2026", "Less October 1–2, 2026 (already paid)",
                                    "Less October 2–3, 2026 (paid by deposit)", "Deposit", "Rush"])
     #expect(lines.map(\.hundredths) == [700, -300, -300, nil, nil])   // day 2 comes off once
-    #expect(lines.map(\.cents) == [31850, -13650, -13650, -1000, 500])
-    #expect(inv.amountCents == 4050)
+    #expect(lines.map(\.cents) == [28000, -12000, -12000, -1000, 500])
+    #expect(inv.amountCents == 3500)
     #expect(inv.billedHundredths == 100)
     #expect(inv.billedHours == "1.00")
     #expect(inv.paidBy(d(2))?.id == paid.id)
     #expect(inv.paidBy(d(10)) == nil)
-    #expect(Money.format(cents: -13650, currency: "CAD") == "−$136.50")
+    #expect(Money.format(cents: -12000, currency: "CAD") == "−$120.00")
     #expect(Invoice.hours(-300) == "−3.00")
 
     // Round-trips, and a ledger written before amendments existed still decodes.
@@ -113,5 +113,5 @@ private var settings: InvoiceSettings {
     dict["amendments"] = nil
     let old = try JSONDecoder().decode(Invoice.self, from: JSONSerialization.data(withJSONObject: dict))
     #expect(old.amendments.isEmpty)
-    #expect(old.amountCents == 31850)
+    #expect(old.amountCents == 28000)
 }

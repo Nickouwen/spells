@@ -90,7 +90,7 @@ import Testing
 }
 
 @Test func emailDraftsKeepOnlyAddressesSomeoneGave() throws {
-    let a = "Here it is:\n**To:** ellen@parklaw.example, made.up@bluepeak.example\nCc: Dana <dana.w@example.com>\n**Subject:** Next steps & more\n\nHi Ellen,\n\n100% agreed?\n\n---\nI left out a number."
+    let a = "Here it is:\n**To:** ellen@parklaw.example, made.up@acme.example\nCc: Dana <dana.w@example.com>\n**Subject:** Next steps & more\n\nHi Ellen,\n\n100% agreed?\n\n---\nI left out a number."
     let e = try #require(ScryLiveChat.email(in: a, known: "my email is Ellen@parklaw.example and dana.w@example.com."))
     #expect(e.to == ["ellen@parklaw.example"] && e.cc == ["dana.w@example.com"] && e.subject == "Next steps & more" && e.body == "Hi Ellen,\n\n100% agreed?")
     // An address inside another isn't the one that was given, and a piece of an odd one is nobody's.

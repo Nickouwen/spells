@@ -58,7 +58,7 @@ public enum ScryMeet {
 
     /// The script's JSON → one sample. The same participant can show twice (a video tile and a row in the
     /// People panel): those merge by id, classes unioned. A tile's name is its first line that looks like a
-    /// name ("Teagan Trapp (Presenting)" → "Teagan Trapp"; "You", "Meeting host", "12:03" don't).
+    /// name ("Tessa Tran (Presenting)" → "Tessa Tran"; "You", "Meeting host", "12:03" don't).
     public static func sample(fromJSON json: String) -> Sample? {
         guard let raw = try? JSONDecoder().decode(Raw.self, from: Data(json.utf8)) else { return nil }
         var tiles: [Tile] = []
@@ -125,7 +125,7 @@ public enum ScryMeet {
 
     // MARK: - speakers.jsonl
 
-    /// One line per poll in `speakers.jsonl`: `{"t": 12.5, "speaking": "Teagan Trapp"}` whenever someone other
+    /// One line per poll in `speakers.jsonl`: `{"t": 12.5, "speaking": "Tessa Tran"}` whenever someone other
     /// than you is marked as speaking (`t` = seconds since the recording started), and
     /// `{"t": 0.5, "participants": [...]}` whenever the set of people on the call changes.
     public struct Line: Codable, Equatable, Sendable {

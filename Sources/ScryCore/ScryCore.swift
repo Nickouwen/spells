@@ -982,8 +982,8 @@ public enum ScryNames {
         known.contains { let k = $0.lowercased(); return k == key || k.split(separator: " ").first.map(String.init) == key }
     }
 
-    /// OCR-only checks (exact Meet names skip them): each word name-shaped ("Teagan", "O'Brien", "McKay",
-    /// "J."; not "Laura's", "Nic...", "MyCiaes", "GoHighLevel"), no product words ("Google", "Studio"), and not
+    /// OCR-only checks (exact Meet names skip them): each word name-shaped ("Tessa", "O'Brien", "McKay",
+    /// "J."; not "Riley's", "Nic...", "MyCiaes", "GoHighLevel"), no product words ("Google", "Studio"), and not
     /// made only of everyday dictionary words unless one is a first name ("Will Brown" stays, "Contractor Hub"
     /// goes). The word lists are macOS's `/usr/share/dict`; without them only the shape checks apply.
     static func plausible(_ name: String) -> Bool {
@@ -1000,7 +1000,7 @@ public enum ScryNames {
     }
 
     private static func nameShaped(_ w: String) -> Bool {
-        if w.hasSuffix("'s") || w.hasSuffix("’s") { return false }   // "Laura's Loom Notetaker"
+        if w.hasSuffix("'s") || w.hasSuffix("’s") { return false }   // "Riley's Loom Notetaker"
         return w.wholeMatch(of: /\p{Lu}\p{Ll}+(?:['’-]\p{Lu}?\p{Ll}+)*/) != nil
             || w.wholeMatch(of: /(?:Mc|Mac|De|Di|Da|La|Le|Van|Von|O['’])\p{Lu}\p{Ll}+/) != nil
             || w.wholeMatch(of: /\p{Lu}\.?|Jr\.|Sr\./) != nil

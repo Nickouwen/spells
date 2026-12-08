@@ -13,7 +13,7 @@ public struct ScryCalendarEvent: Sendable {
         return ScryMeeting(title: candidate.title, start: candidate.start, end: candidate.end, link: ScryMeeting.callLink(in: candidate.text))
     }
 
-    /// Google often sends only an address: `laura.crane@x.com` → "Laura Crane"; kept whole when it isn't plain words.
+    /// Google often sends only an address: `riley.crane@x.com` → "Riley Crane"; kept whole when it isn't plain words.
     static func name(fromEmail e: String) -> String {
         let words = e.prefix { $0 != "@" }.split(separator: ".")
         guard !words.isEmpty, words.allSatisfy({ $0.allSatisfy(\.isLetter) }) else { return e }

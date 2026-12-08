@@ -164,21 +164,21 @@ private func run(_ d: inout ScryDetector, _ steps: [(String?, ScryRecording, Int
 
     ## Transcript
 
-    **[00:25] Teagan Trapp:** Let's
+    **[00:25] Tessa Tran:** Let's
 
     **[00:25] You:** Let's
 
-    **[00:25] Teagan Trapp:** see.
+    **[00:25] Tessa Tran:** see.
 
     **[00:25] You:** see.
 
     **[00:27] You:** Yeah. So I've been trying to make it persistent.
 
-    **[00:28] Teagan Trapp:** Okay.
+    **[00:28] Tessa Tran:** Okay.
 
     **[00:29] You:** It looks like it did that properly.
 
-    **[00:40] Teagan Trapp:** We need to figure out how you can make service accounts.
+    **[00:40] Tessa Tran:** We need to figure out how you can make service accounts.
 
     **[00:42] You:** figure out how you
 
@@ -190,13 +190,13 @@ private func run(_ d: inout ScryDetector, _ steps: [(String?, ScryRecording, Int
     #expect(out.components(separatedBy: "## Transcript")[1] == """
 
 
-    **[00:25] Teagan Trapp:** Let's see.
+    **[00:25] Tessa Tran:** Let's see.
 
     **[00:27] You:** Yeah. So I've been trying to make it persistent. It looks like it did that properly.
 
-    **[00:28] Teagan Trapp:** Okay.
+    **[00:28] Tessa Tran:** Okay.
 
-    **[00:40] Teagan Trapp:** We need to figure out how you can make service accounts.
+    **[00:40] Tessa Tran:** We need to figure out how you can make service accounts.
 
     **[00:50] You:** How you doing?
 
@@ -343,7 +343,7 @@ private let fullNote = ScryNote(
     let tiles = ["Sam Rivera", "Alex Okafor", "Jordan's Loom Notet"]
     let share = ["Reducto Studio", "Google Password Manager", "New Project", "History", "Window", "Help", "Presentation",
                  "Chrome", "File Edit", "Bookmarks", "Profiles", "Tab", "Contractor Hub", "Meetings", "Calls", "Past",
-                 "Liens", "Wrong", "Offboarding", "GoHighLevel", "BluePeak Ventures", "Entire Screen", "Environments"]
+                 "Liens", "Wrong", "Offboarding", "GoHighLevel", "Example Ventures", "Entire Screen", "Environments"]
     let names = ScryNames.fromOCR([
         tiles + share + ["Mlex Okafor", "Ta Mihi Mam-dEone", "MyCiaes", "D AcENTard", "Sam...", "Alex Ok..."],
         tiles + share + ["Pöpoling Al", "Ottocarding"],
